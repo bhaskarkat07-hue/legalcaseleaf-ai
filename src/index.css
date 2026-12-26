@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-950: #0C2118;
+  --color-forest-900: #143628;
+  --color-forest-800: #1D4C38;
+  --color-forest-700: #28634A;
+  --color-forest-100: #E5ECE8;
+  --color-forest-50: #F2F6F3;
+
+  --color-gold-700: #7A5E21;
+  --color-gold-600: #9E7B2F;
+  --color-gold-500: #B99441;
+  --color-gold-100: #F5EFE0;
+
+  --color-paper-canvas: #FAFBF9;
+  --color-paper-surface: #FFFFFF;
+  --color-paper-border: #DCE3DE;
+  --color-paper-ink: #1B2420;
+  --color-paper-muted: #586760;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper-canvas);
+    color: var(--color-paper-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle accessible focus rings */
+  :focus-visible {
+    outline: 2px solid #9E7B2F;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom thin scrollbars for calm legal reading panes */
+.leaf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.leaf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.leaf-scroll::-webkit-scrollbar-thumb {
+  background: #CFD8D2;
+  border-radius: 3px;
+}
+.leaf-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9EAEA4;
+}
+
+/* Prose formatting for structured legal answers */
+.legal-prose p {
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+.legal-prose p:last-child {
+  margin-bottom: 0;
+}
+.legal-prose ul, .legal-prose ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+}
+.legal-prose li {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+}
+.legal-prose th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1.5px solid #143628;
+  background-color: #F2F6F3;
+  color: #143628;
+}
+.legal-prose td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #E4EAE6;
+  vertical-align: top;
+}
