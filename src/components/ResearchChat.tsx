@@ -266,7 +266,7 @@ export const ResearchChat: React.FC<Props> = ({
                           ? 'Local Search Excerpts'
                           : msg.engineUsed === 'error'
                             ? 'Model Unavailable'
-                            : 'LegalCaseleaf AI'}
+                            : 'AI Agent for Legal Case Leaf'}
                       </strong>
                       {msg.modelUsed && (
                         <>

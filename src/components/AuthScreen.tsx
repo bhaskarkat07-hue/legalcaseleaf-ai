@@ -16,9 +16,31 @@ export const AuthScreen: React.FC<Props> = ({ config, onAuthenticated }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
+
+  const handleResendConfirmation = async () => {
+    const supabase = getSupabaseBrowser();
+    if (!supabase || !email.trim()) return;
+    setResending(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const { error: resendErr } = await supabase.auth.resend({
+        type: 'signup',
+        email: email.trim(),
+        options: { emailRedirectTo: window.location.origin },
+      });
+      if (resendErr) throw new Error(resendErr.message);
+      setNotice('Confirmation email sent again. Check your inbox (and spam folder), click the link, then sign in.');
+    } catch (err: any) {
+      setError(err?.message || 'Could not resend confirmation email.');
+    } finally {
+      setResending(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,7 +134,7 @@ export const AuthScreen: React.FC<Props> = ({ config, onAuthenticated }) => {
 
         <div className="relative z-10 flex items-center gap-2.5 p-10 text-white">
           <Scale className="h-6 w-6 text-[#C4A24D]" strokeWidth={1.6} />
-          <span className="font-display text-xl font-semibold tracking-tight">LegalCaseleaf AI</span>
+          <span className="font-display text-xl font-semibold tracking-tight">AI Agent for Legal Case Leaf</span>
         </div>
 
         <div className="relative z-10 max-w-lg space-y-6 p-10 pb-12 text-white">
@@ -140,7 +162,7 @@ export const AuthScreen: React.FC<Props> = ({ config, onAuthenticated }) => {
         <div className="w-full max-w-[420px]">
           <div className="mb-8 flex items-center gap-2 text-[#143628] lg:hidden">
             <Scale className="h-5 w-5 text-[#9E7B2F]" />
-            <span className="font-display text-xl font-semibold">LegalCaseleaf AI</span>
+            <span className="font-display text-xl font-semibold">AI Agent for Legal Case Leaf</span>
           </div>
 
           <div className="mb-6 space-y-1.5">
@@ -236,8 +258,18 @@ export const AuthScreen: React.FC<Props> = ({ config, onAuthenticated }) => {
             )}
 
             {error && (
-              <div role="alert" className="rounded-lg border border-[#DFB7B4] bg-[#FBF2F1] px-3.5 py-2.5 text-sm text-[#7A231E]">
-                {error}
+              <div role="alert" className="space-y-2 rounded-lg border border-[#DFB7B4] bg-[#FBF2F1] px-3.5 py-2.5 text-sm text-[#7A231E]">
+                <p>{error}</p>
+                {error.toLowerCase().includes('not confirmed') && getSupabaseBrowser() && email.trim() && (
+                  <button
+                    type="button"
+                    disabled={resending}
+                    onClick={handleResendConfirmation}
+                    className="text-xs font-semibold underline decoration-[#7A231E] underline-offset-2 disabled:opacity-60 cursor-pointer"
+                  >
+                    {resending ? 'Sending confirmation email…' : 'Resend confirmation email'}
+                  </button>
+                )}
               </div>
             )}
 

@@ -39,8 +39,22 @@ export const RECOMMENDED_GEMINI_MODELS = [
   { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon (Complex Dispute Reasoning)', tier: 'paid' },
 ];
 
+function normalizeSupabaseUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.origin;
+    }
+    return trimmed;
+  } catch {
+    return trimmed.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+  }
+}
+
 export function getEnvConfig() {
-  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  const supabaseUrl = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL || '');
   const supabasePublishableKey = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '').trim();
   const supabaseSecretKey = (process.env.SUPABASE_SECRET_KEY || '').trim();
   const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();

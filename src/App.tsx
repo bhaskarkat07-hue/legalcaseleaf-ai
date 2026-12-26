@@ -334,7 +334,7 @@ export default function App() {
   if (booting || !config) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-[#FAFBF9] text-sm text-[#4D5E56]">
-        Loading LegalCaseleaf AI…
+        Loading AI Agent for Legal Case Leaf…
       </div>
     );
   }
@@ -368,9 +368,9 @@ export default function App() {
         } fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-[#DCE3DE] bg-[#143628] text-white transition-transform duration-200 lg:static lg:translate-x-0`}
       >
         <div className="flex h-[52px] items-center justify-between border-b border-white/12 px-4">
-          <div className="flex items-center gap-2 whitespace-nowrap">
-            <Scale className="h-4.5 w-4.5 text-[#C4A24D]" strokeWidth={1.7} />
-            <span className="font-display text-[17px] font-semibold tracking-tight">LegalCaseleaf AI</span>
+          <div className="flex min-w-0 items-center gap-2 whitespace-nowrap">
+            <Scale className="h-4 w-4 shrink-0 text-[#C4A24D]" strokeWidth={1.7} />
+            <span className="font-display text-[13.5px] leading-tight font-semibold tracking-tight truncate">AI Agent for Legal Case Leaf</span>
           </div>
           <button
             type="button"
@@ -469,7 +469,7 @@ export default function App() {
             )}
             <div className="flex min-w-0 items-center gap-2 text-sm">
               <span className="truncate font-display font-semibold text-[#143628]">
-                {activeCase?.title || 'LegalCaseleaf AI'}
+                {activeCase?.title || 'AI Agent for Legal Case Leaf'}
               </span>
               <span className="hidden text-[#9BA8A0] sm:inline">/</span>
               <span className="hidden text-xs font-medium text-[#586760] whitespace-nowrap sm:inline">

@@ -1437,7 +1437,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`LegalCaseleaf AI running on http://localhost:${PORT}`);
+    console.log(`AI Agent for Legal Case Leaf running on http://localhost:${PORT}`);
   });
 }
 
